@@ -29,6 +29,19 @@
   max-height: 100%;
   object-fit: contain; /* Prevents squishing/stretching while preserving aspect ratio */
 }
+
+.tech-monogram {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  place-items: center;
+  border: 1px solid rgba(200, 168, 120, 0.4);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
 .tech-item p {
   margin: 8px 0 0 0;
   font-size: 14px;

@@ -11,6 +11,17 @@ import bootstrap_logo from '../../../public/Assets/Img/tech_Logo/bootstrap_logo.
 import mui_logo from '../../../public/Assets/Img/tech_Logo/mui_logo.png';
 import kore_logo from '../../../public/Assets/Img/tech_Logo/korelogo.png';
 import angular_logo from '../../../public/Assets/Img/tech_Logo/angular_logo.png';
+import vite_logo from '../../../public/Assets/Img/tech_Logo/vite.svg';
+import react_router_logo from '../../../public/Assets/Img/tech_Logo/reactrouter.svg';
+import go_logo from '../../../public/Assets/Img/tech_Logo/go.svg';
+import grpc_logo from '../../../public/Assets/Img/tech_Logo/grpc.svg';
+import apollo_logo from '../../../public/Assets/Img/tech_Logo/apollographql.svg';
+import redux_logo from '../../../public/Assets/Img/tech_Logo/redux.svg';
+import mysql_logo from '../../../public/Assets/Img/tech_Logo/mysql.svg';
+import figma_logo from '../../../public/Assets/Img/tech_Logo/figma.svg';
+import python_logo from '../../../public/Assets/Img/tech_Logo/python.svg';
+import java_logo from '../../../public/Assets/Img/tech_Logo/java.svg';
+import aws_logo from '../../../public/Assets/Img/tech_Logo/aws.svg';
 import type { ITechData } from '../../shared/Interfaces/interfaces';
 import './Tech.css';
 
@@ -40,6 +51,26 @@ export const TechData: ITechData[] = [
   { name: 'Material UI', logo: mui_logo, url: 'https://mui.com/' },
   { name: 'BootStrap', logo: bootstrap_logo, url: 'https://getbootstrap.com/' },
   { name: 'Kore.AI', logo: kore_logo, url: 'https://kore.ai/' },
+  { name: 'Vite', logo: vite_logo, url: 'https://vite.dev/' },
+  {
+    name: 'React Router',
+    logo: react_router_logo,
+    url: 'https://reactrouter.com/',
+  },
+  { name: 'Golang', logo: go_logo, url: 'https://go.dev/' },
+  { name: 'gRPC', logo: grpc_logo, url: 'https://grpc.io/' },
+  {
+    name: 'Apollo Client',
+    logo: apollo_logo,
+    url: 'https://www.apollographql.com/docs/react/',
+  },
+  { name: 'Redux', logo: redux_logo, url: 'https://redux.js.org/' },
+  { name: 'MySQL', logo: mysql_logo, url: 'https://www.mysql.com/' },
+  { name: 'Figma', logo: figma_logo, url: 'https://www.figma.com/' },
+  { name: 'IVR', logo: kore_logo, url: 'https://kore.ai/' },
+  { name: 'Python', logo: python_logo, url: 'https://www.python.org/' },
+  { name: 'Java', logo: java_logo, url: 'https://www.java.com/' },
+  { name: 'AWS', logo: aws_logo, url: 'https://aws.amazon.com/' },
 ];
 
 export const TECHNOLOGIES = {

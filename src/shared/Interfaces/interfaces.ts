@@ -1,6 +1,6 @@
 export interface ITechData {
   name: string;
-  logo: string;
+  logo?: string;
   url: string;
 }
 

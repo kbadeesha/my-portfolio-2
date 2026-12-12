@@ -1,9 +1,25 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
 import { TechData } from '../../components/Tech/TechData';
 import './Hero.css';
 
-const experience = [
+type ProjectReference = {
+  projectId: string;
+  label: string;
+};
+
+type ExperienceEntry = {
+  company: string;
+  location: string;
+  dates: string;
+  role: string;
+  summary: string;
+  technologies?: string;
+  highlights: string[];
+  selectedWork: ProjectReference[];
+};
+
+const experience: ExperienceEntry[] = [
   {
     company: 'Altura X Inc.',
     location: 'Osaka, Japan',
@@ -19,7 +35,9 @@ const experience = [
       'Used gRPC and Apollo Client for client-server communication and API management, with a mock server to streamline integration and testing.',
       'Collaborated with designers and backend engineers to improve performance and maintain clean, scalable, maintainable architecture.',
     ],
-    selectedWork: ['Altura X · Online Medical Data Platform'],
+    selectedWork: [
+      { projectId: 'altura-x', label: 'Altura X · Online Medical Data Platform' },
+    ],
   },
   {
     company: 'SoftcodeIT Solutions Pvt Ltd',
@@ -35,7 +53,13 @@ const experience = [
       'Developed voice and text banking assistants for Citizens Bank International, simplifying card and transaction support.',
       'Led front-end development for Rocket Lister with React, TypeScript, and Redux; built reusable components that saved more than 20 hours of development each month.',
     ],
-    selectedWork: ['ZeroRisk', 'SelfTV', 'BroadWalk', 'Citizens Bank', 'Rocket Lister'],
+    selectedWork: [
+      { projectId: 'zerorisk', label: 'ZeroRisk' },
+      { projectId: 'selftv', label: 'SelfTV' },
+      { projectId: 'broadwalk', label: 'BroadWalk' },
+      { projectId: 'citizens-bank', label: 'Citizens Bank' },
+      { projectId: 'rocket-lister', label: 'Rocket Lister' },
+    ],
   },
   {
     company: 'ITX360, Expo Lanka (Pvt) Ltd',
@@ -48,11 +72,15 @@ const experience = [
       'Led front-end work on an e-approval and petty cash system using React, CSS, and Redux, designed to support more than 500 concurrent users.',
       'Worked across teams to resolve technical challenges and deliver the initial scoped application in eight months.',
     ],
-    selectedWork: ['Shangri-La'],
+    selectedWork: [
+      { projectId: 'shangri-la-approval', label: 'Shangri-La E-Approval' },
+      { projectId: 'shangri-la-petty-cash', label: 'Shangri-La Petty Cash' },
+    ],
   },
 ];
 
 type PortfolioProject = {
+  id: string;
   number: string;
   name: string;
   category: string;
@@ -63,6 +91,7 @@ type PortfolioProject = {
 };
 
 const personalProject: PortfolioProject = {
+  id: 'wedceylon',
   number: '01',
   name: 'WedCeylon',
   category: 'Personal project · Wedding platform',
@@ -75,6 +104,7 @@ const personalProject: PortfolioProject = {
 
 const projects = [
   {
+    id: 'altura-x',
     number: '01',
     name: 'Altura X',
     category: 'Professional · Digital health',
@@ -85,6 +115,7 @@ const projects = [
     imageAlt: 'Altura X project preview placeholder',
   },
   {
+    id: 'zerorisk',
     number: '02',
     name: 'ZeroRisk',
     category: 'Professional · Fintech',
@@ -95,6 +126,7 @@ const projects = [
     imageAlt: 'ZeroRisk project preview placeholder',
   },
   {
+    id: 'selftv',
     number: '03',
     name: 'SelfTV',
     category: 'Professional · Streaming',
@@ -105,6 +137,7 @@ const projects = [
     imageAlt: 'SelfTV project preview placeholder',
   },
   {
+    id: 'broadwalk',
     number: '04',
     name: 'BroadWalk',
     category: 'Professional · Conversational AI',
@@ -115,6 +148,7 @@ const projects = [
     imageAlt: 'BroadWalk project preview placeholder',
   },
   {
+    id: 'citizens-bank',
     number: '05',
     name: 'Citizens Bank',
     category: 'Professional · Banking',
@@ -125,6 +159,7 @@ const projects = [
     imageAlt: 'Citizens Bank project preview placeholder',
   },
   {
+    id: 'rocket-lister',
     number: '06',
     name: 'Rocket Lister',
     category: 'Professional · Real estate',
@@ -135,6 +170,7 @@ const projects = [
     imageAlt: 'Rocket Lister project preview placeholder',
   },
   {
+    id: 'shangri-la-approval',
     number: '07',
     name: 'Shangri-La E-Approval',
     category: 'Professional · Hospitality',
@@ -145,6 +181,7 @@ const projects = [
     imageAlt: 'Shangri-La E-Approval project preview placeholder',
   },
   {
+    id: 'shangri-la-petty-cash',
     number: '08',
     name: 'Shangri-La Petty Cash',
     category: 'Professional · Hospitality',
@@ -156,15 +193,23 @@ const projects = [
   },
 ];
 
+const allProjects = [personalProject, ...projects];
+
 const ProjectCard = ({
   project,
   featured = false,
+  onOpen,
 }: {
   project: PortfolioProject;
   featured?: boolean;
+  onOpen: (project: PortfolioProject, trigger: HTMLButtonElement) => void;
 }) => (
-  <article
+  <button
     className={`project-card reveal${featured ? ' project-card-featured' : ''}`}
+    id={`project-${project.id}`}
+    type="button"
+    aria-label={`View ${project.name} project details`}
+    onClick={(event) => onOpen(project, event.currentTarget)}
   >
     <div className="project-image-wrap">
       <img
@@ -186,11 +231,140 @@ const ProjectCard = ({
         <ArrowUpRight size={16} aria-hidden="true" />
       </div>
     </div>
-  </article>
+  </button>
 );
+
+const ProjectModal = ({
+  project,
+  onClose,
+}: {
+  project: PortfolioProject;
+  onClose: () => void;
+}) => {
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    dialog.showModal();
+    return () => {
+      if (dialog.open) dialog.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      className="project-modal"
+      ref={dialogRef}
+      aria-labelledby="project-modal-title"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === 'Escape') {
+          event.preventDefault();
+          onClose();
+        }
+      }}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
+      <div className="project-modal-image">
+        <img src={project.image} alt={project.imageAlt} />
+        <span className="project-image-label">Preview image</span>
+        <button
+          className="project-modal-close"
+          type="button"
+          onClick={onClose}
+          aria-label="Close project details"
+          autoFocus
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+      <div className="project-modal-content">
+        <p className="project-category">{project.category}</p>
+        <h2 id="project-modal-title">{project.name}</h2>
+        <p className="project-modal-description">{project.description}</p>
+        <div className="project-modal-stack">
+          <span>Tools &amp; technologies</span>
+          <p>{project.stack}</p>
+        </div>
+      </div>
+    </dialog>
+  );
+};
 
 const Hero = () => {
   const heroRef = useRef<HTMLElement>(null);
+  const projectTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const projectOpenTimerRef = useRef<number | null>(null);
+  const [selectedProject, setSelectedProject] =
+    useState<PortfolioProject | null>(null);
+
+  const openProject = useCallback(
+    (project: PortfolioProject, trigger: HTMLButtonElement) => {
+      if (projectOpenTimerRef.current !== null) {
+        window.clearTimeout(projectOpenTimerRef.current);
+        projectOpenTimerRef.current = null;
+      }
+      projectTriggerRef.current = trigger;
+      setSelectedProject(project);
+    },
+    [],
+  );
+
+  const closeProject = useCallback(() => {
+    if (projectOpenTimerRef.current !== null) {
+      window.clearTimeout(projectOpenTimerRef.current);
+      projectOpenTimerRef.current = null;
+    }
+    setSelectedProject(null);
+  }, []);
+
+  const openExperienceProject = (
+    projectId: string,
+    trigger: HTMLButtonElement,
+  ) => {
+    const project = allProjects.find((item) => item.id === projectId);
+    if (!project) {
+      throw new Error(`No portfolio project found for "${projectId}".`);
+    }
+
+    const projectCard = document.getElementById(`project-${project.id}`);
+    if (!projectCard) {
+      throw new Error(`Project card "${project.id}" is missing from the page.`);
+    }
+
+    projectTriggerRef.current = trigger;
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+    projectCard.scrollIntoView({
+      behavior: reducedMotion ? 'auto' : 'smooth',
+      block: 'center',
+    });
+    projectOpenTimerRef.current = window.setTimeout(
+      () => openProject(project, trigger),
+      reducedMotion ? 0 : 650,
+    );
+  };
+
+  useEffect(
+    () => () => {
+      if (projectOpenTimerRef.current !== null) {
+        window.clearTimeout(projectOpenTimerRef.current);
+      }
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (!selectedProject) projectTriggerRef.current?.focus();
+  }, [selectedProject]);
 
   useEffect(() => {
     const revealItems = document.querySelectorAll<HTMLElement>('.reveal');
@@ -369,7 +543,21 @@ const Hero = () => {
                   {String(index + 1).padStart(2, '0')}
                 </span>
                 <span className="technology-logo">
-                  <img src={technology.logo} alt="" loading="lazy" />
+                  {technology.logo ? (
+                    <img
+                      src={technology.logo}
+                      alt=""
+                      loading="lazy"
+                    />
+                  ) : (
+                    <span className="technology-monogram" aria-hidden="true">
+                      {technology.name
+                        .split(/[\s/]+/)
+                        .map((part) => part[0])
+                        .join('')
+                        .slice(0, 3)}
+                    </span>
+                  )}
                 </span>
                 <span className="technology-name">{technology.name}</span>
                 <ArrowUpRight
@@ -400,7 +588,11 @@ const Hero = () => {
               <h3>Personal project</h3>
               <p>Self-directed product building, from idea through implementation.</p>
             </div>
-            <ProjectCard project={personalProject} featured />
+            <ProjectCard
+              project={personalProject}
+              featured
+              onOpen={openProject}
+            />
           </div>
           <div className="professional-project-group">
             <div className="project-group-heading reveal">
@@ -410,7 +602,11 @@ const Hero = () => {
             </div>
           <div className="project-grid">
             {projects.map((project) => (
-              <ProjectCard project={project} key={project.name} />
+              <ProjectCard
+                project={project}
+                key={project.name}
+                onOpen={openProject}
+              />
             ))}
           </div>
           </div>
@@ -458,7 +654,20 @@ const Hero = () => {
                     <div className="experience-clients">
                       <span>Selected work</span>
                       {position.selectedWork.map((work) => (
-                        <span key={work}>{work}</span>
+                        <button
+                          className="experience-work-link"
+                          key={work.projectId}
+                          type="button"
+                          onClick={(event) =>
+                            openExperienceProject(
+                              work.projectId,
+                              event.currentTarget,
+                            )
+                          }
+                        >
+                          {work.label}
+                          <ArrowUpRight size={12} aria-hidden="true" />
+                        </button>
                       ))}
                     </div>
                   )}
@@ -488,6 +697,9 @@ const Hero = () => {
           </a>
         </div>
       </section>
+      {selectedProject && (
+        <ProjectModal project={selectedProject} onClose={closeProject} />
+      )}
     </div>
   );
 };
