@@ -1,24 +1,24 @@
-import { Route, Routes } from 'react-router-dom';
-import Hero from './pages/Hero/Hero';
-import Projects from './pages/Projects/Projects';
-import About from './pages/About/About';
-import Navbar from './components/Navbar/Navbar';
-import Contact from './pages/Contact/Contact';
+import { useCallback, useState } from 'react';
 import './App.css';
 import Footer from './components/Footer/Footer';
+import PageLoader from './components/Loader/PageLoader';
+import Navbar from './components/Navbar/Navbar';
+import Hero from './pages/Hero/Hero';
+
 function App() {
+  const [isLoading, setIsLoading] = useState(true);
+  const finishLoading = useCallback(() => setIsLoading(false), []);
+
   return (
-    <div>
-      <Navbar />
-      <div className="app-container">
-        <Routes>
-          <Route path="/" element={<Hero />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-        </Routes>
+    <div className="app-root">
+      {isLoading && <PageLoader onComplete={finishLoading} />}
+      <div className="app-content" aria-hidden={isLoading} inert={isLoading}>
+        <Navbar />
+        <main>
+          <Hero />
+        </main>
+        <Footer />
       </div>
-      <Footer />
     </div>
   );
 }

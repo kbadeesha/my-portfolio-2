@@ -1,40 +1,494 @@
-import './Hero.css'; // Make sure to link the CSS file below
+import { useEffect, useRef } from 'react';
+import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
+import { TechData } from '../../components/Tech/TechData';
+import './Hero.css';
+
+const experience = [
+  {
+    company: 'Altura X Inc.',
+    location: 'Osaka, Japan',
+    dates: 'Sep 2025 — Feb 2026',
+    role: 'Senior Software Engineer (Remote)',
+    summary:
+      'Contributed to Altura X, an online medical data platform providing cloud-based medical examinations, electronic health records, and personalized health consulting.',
+    technologies:
+      'React.js (JavaScript) · Golang · gRPC · Apollo Client · Mock Server · Sass · CSS',
+    highlights: [
+      'Developed and integrated end-to-end features across the React.js frontend and Golang backend, maintaining smooth and secure data flow between the interface and backend systems.',
+      'Implemented pixel-perfect Figma designs as responsive, accessible experiences for desktop and mobile.',
+      'Used gRPC and Apollo Client for client-server communication and API management, with a mock server to streamline integration and testing.',
+      'Collaborated with designers and backend engineers to improve performance and maintain clean, scalable, maintainable architecture.',
+    ],
+    selectedWork: ['Altura X · Online Medical Data Platform'],
+  },
+  {
+    company: 'SoftcodeIT Solutions Pvt Ltd',
+    location: 'Colombo, Sri Lanka',
+    dates: 'Apr 2022 — Present',
+    role: 'Software Engineer',
+    summary:
+      'Building thoughtful web products and conversational experiences for teams across the world.',
+    highlights: [
+      'Delivered responsive Angular interfaces for ZeroRisk, a merchant management platform, translating Figma designs into polished desktop and mobile experiences.',
+      'Built a dynamic reporting module for SelfTV, connecting backend data to downloadable reports for administrators.',
+      'Created digital and voice support experiences for BroadWalk, including an IVR flow that helped resolve customer queries 25% faster.',
+      'Developed voice and text banking assistants for Citizens Bank International, simplifying card and transaction support.',
+      'Led front-end development for Rocket Lister with React, TypeScript, and Redux; built reusable components that saved more than 20 hours of development each month.',
+    ],
+    selectedWork: ['ZeroRisk', 'SelfTV', 'BroadWalk', 'Citizens Bank', 'Rocket Lister'],
+  },
+  {
+    company: 'ITX360, Expo Lanka (Pvt) Ltd',
+    location: 'Colombo, Sri Lanka',
+    dates: 'Oct 2021 — Apr 2022',
+    role: 'Intern Software Engineer',
+    summary:
+      'Helped bring internal tools to life for Shangri-La Hotels and Resorts.',
+    highlights: [
+      'Led front-end work on an e-approval and petty cash system using React, CSS, and Redux, designed to support more than 500 concurrent users.',
+      'Worked across teams to resolve technical challenges and deliver the initial scoped application in eight months.',
+    ],
+    selectedWork: ['Shangri-La'],
+  },
+];
+
+type PortfolioProject = {
+  number: string;
+  name: string;
+  category: string;
+  description: string;
+  stack: string;
+  image: string;
+  imageAlt: string;
+};
+
+const personalProject: PortfolioProject = {
+  number: '01',
+  name: 'WedCeylon',
+  category: 'Personal project · Wedding platform',
+  description:
+    'A full-stack platform connecting couples with wedding vendors, featuring responsive discovery and personalized recommendations powered by browsing preferences.',
+  stack: 'React · TypeScript · Vite · Material UI · Sass',
+  image: '/Assets/Img/project_imgs/Img1.jpg',
+  imageAlt: 'WedCeylon project preview placeholder',
+};
+
+const projects = [
+  {
+    number: '01',
+    name: 'Altura X',
+    category: 'Professional · Digital health',
+    description:
+      'A cloud-based medical platform for online examinations, electronic health records, and personalized health consulting.',
+    stack: 'React · Golang · gRPC · Apollo Client',
+    image: '/Assets/Img/project_imgs/Img2.jpg',
+    imageAlt: 'Altura X project preview placeholder',
+  },
+  {
+    number: '02',
+    name: 'ZeroRisk',
+    category: 'Professional · Fintech',
+    description:
+      'Responsive interfaces for a merchant management platform, translated from detailed Figma designs.',
+    stack: 'Angular · JavaScript · Sass',
+    image: '/Assets/Img/project_imgs/Img3.jpg',
+    imageAlt: 'ZeroRisk project preview placeholder',
+  },
+  {
+    number: '03',
+    name: 'SelfTV',
+    category: 'Professional · Streaming',
+    description:
+      'An admin reporting experience that turns streaming-service backend data into useful, downloadable reports.',
+    stack: 'Angular · JavaScript · CSS',
+    image: '/Assets/Img/project_imgs/Img4.jpg',
+    imageAlt: 'SelfTV project preview placeholder',
+  },
+  {
+    number: '04',
+    name: 'BroadWalk',
+    category: 'Professional · Conversational AI',
+    description:
+      'Digital and voice support for an apartment listing platform, including multilingual chatbot flows and emergency IVR.',
+    stack: 'Kore.AI · JavaScript · Voice · IVR',
+    image: '/Assets/Img/project_imgs/Img5.jpg',
+    imageAlt: 'BroadWalk project preview placeholder',
+  },
+  {
+    number: '05',
+    name: 'Citizens Bank',
+    category: 'Professional · Banking',
+    description:
+      'Voice and digital banking assistants that help customers manage cards, check balances, and review transactions.',
+    stack: 'Kore.AI · Conversational AI · IVR',
+    image: '/Assets/Img/project_imgs/Img6.jpg',
+    imageAlt: 'Citizens Bank project preview placeholder',
+  },
+  {
+    number: '06',
+    name: 'Rocket Lister',
+    category: 'Professional · Real estate',
+    description:
+      'A real estate services platform and admin panel for managing users, services, packages, and listings.',
+    stack: 'React · TypeScript · Redux · NestJS',
+    image: '/Assets/Img/project_imgs/Img1.jpg',
+    imageAlt: 'Rocket Lister project preview placeholder',
+  },
+  {
+    number: '07',
+    name: 'Shangri-La E-Approval',
+    category: 'Professional · Hospitality',
+    description:
+      'An internal approval workflow built to support teams at Shangri-La Hotels and Resorts.',
+    stack: 'React · CSS · Redux',
+    image: '/Assets/Img/project_imgs/Img2.jpg',
+    imageAlt: 'Shangri-La E-Approval project preview placeholder',
+  },
+  {
+    number: '08',
+    name: 'Shangri-La Petty Cash',
+    category: 'Professional · Hospitality',
+    description:
+      'A petty cash management system developed alongside an e-approval experience for hotel operations.',
+    stack: 'React · CSS · Redux',
+    image: '/Assets/Img/project_imgs/Img3.jpg',
+    imageAlt: 'Shangri-La Petty Cash project preview placeholder',
+  },
+];
+
+const ProjectCard = ({
+  project,
+  featured = false,
+}: {
+  project: PortfolioProject;
+  featured?: boolean;
+}) => (
+  <article
+    className={`project-card reveal${featured ? ' project-card-featured' : ''}`}
+  >
+    <div className="project-image-wrap">
+      <img
+        className="project-image"
+        src={project.image}
+        alt={project.imageAlt}
+        loading="lazy"
+        data-parallax-speed="0.2"
+      />
+      <span className="project-number">{project.number}</span>
+      <span className="project-image-label">Preview image</span>
+    </div>
+    <div className="project-details">
+      <p className="project-category">{project.category}</p>
+      <h3>{project.name}</h3>
+      <p className="project-description">{project.description}</p>
+      <div className="project-meta">
+        <span>{project.stack}</span>
+        <ArrowUpRight size={16} aria-hidden="true" />
+      </div>
+    </div>
+  </article>
+);
 
 const Hero = () => {
+  const heroRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>('.reveal');
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -8% 0px' },
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    const parallaxItems = document.querySelectorAll<HTMLElement>(
+      '[data-parallax-speed]',
+    );
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    );
+    let frame = 0;
+    const updateParallax = () => {
+      if (prefersReducedMotion.matches) {
+        parallaxItems.forEach((item) =>
+          item.style.setProperty('--parallax-y', '0px'),
+        );
+        return;
+      }
+
+      cancelAnimationFrame(frame);
+      frame = requestAnimationFrame(() => {
+        const viewportCenter = window.innerHeight / 2;
+        parallaxItems.forEach((item) => {
+          const speed = Number(item.dataset.parallaxSpeed);
+          const bounds = item.getBoundingClientRect();
+          const distanceFromCenter =
+            bounds.top + bounds.height / 2 - viewportCenter;
+          const offset = Math.max(
+            -56,
+            Math.min(56, distanceFromCenter * -speed),
+          );
+          item.style.setProperty('--parallax-y', `${offset}px`);
+        });
+      });
+    };
+
+    window.addEventListener('scroll', updateParallax, { passive: true });
+    updateParallax();
+
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', updateParallax);
+    };
+  }, []);
+
   return (
-    <section className="hero-split-container">
-      {/* Left Column: Typography & Branding Details */}
-      <div className="hero-left-content">
-        <div className="hero-text-wrapper">
-          <span className="hero-tagline">Available for freelance</span>
-          <h1 className="hero-heading">
-            Building digital spaces that balance structure with aesthetic.
-          </h1>
-          <p className="hero-description">
-            I design and implement highly dynamic interfaces, responsive
-            interactive platforms, and robust functional workflows. Take a look
-            through my latest featured builds below.
-          </p>
-          <div className="hero-actions">
-            <a href="#projects" className="btn-primary">
-              Explore Work
-            </a>
-            <a href="#contact" className="btn-secondary">
-              Get in Touch
+    <div className="page-shell">
+      <section className="hero-section" id="home" ref={heroRef}>
+        <div className="hero-inner content-width">
+          <div className="hero-copy">
+            <p className="hero-kicker">
+              <span className="status-dot" />
+              Software engineer · Frontend developer
+            </p>
+            <h1 className="hero-title">
+              Welcome to
+              <br />
+              my <em>universe.</em>
+            </h1>
+            <p className="hero-intro">
+              Hi, I&apos;m Adeesha. I turn ideas into thoughtful digital
+              experiences — from elegant web interfaces to helpful
+              conversational AI.
+            </p>
+            <div className="hero-actions">
+              <a className="button button-accent" href="#experience">
+                Explore my work <ArrowUpRight size={16} />
+              </a>
+              <a className="text-link" href="#about">
+                A little about me <ArrowDown size={15} />
+              </a>
+            </div>
+            <div className="hero-footnote">
+              <span>Based in Sri Lanka</span>
+              <span className="footnote-line" />
+              <span>Working worldwide</span>
+            </div>
+          </div>
+
+          <div
+            className="hero-art"
+            aria-label="Abstract orbital illustration"
+            data-parallax-speed="0.3"
+          >
+            <div className="hero-orbit orbit-outer" />
+            <div className="hero-orbit orbit-middle" />
+            <div className="hero-orbit orbit-inner" />
+            <div className="hero-planet" />
+            <div className="hero-planet-glow" />
+            <span className="orbit-point orbit-point-one" />
+            <span className="orbit-point orbit-point-two" />
+            <span className="hero-art-caption">CURIOUS BY NATURE</span>
+            <span className="hero-art-index">01 — 03</span>
+          </div>
+        </div>
+        <a className="scroll-cue" href="#about" aria-label="Scroll to about">
+          <span>Scroll to explore</span>
+          <span className="scroll-cue-line" />
+        </a>
+        <span className="hero-side-note" aria-hidden="true">
+          DESIGN · BUILD · REFINE
+        </span>
+      </section>
+
+      <section className="section about-section" id="about">
+        <div className="content-width about-layout">
+          <div className="about-heading reveal reveal-left">
+            <p className="eyebrow">A little about me</p>
+            <h2 className="section-title">
+              Making the digital
+              <br />
+              feel a little more <em>human.</em>
+            </h2>
+          </div>
+          <div className="about-copy reveal reveal-right">
+            <p>
+              I&apos;m a frontend developer, software engineer, and chatbot
+              developer who loves bringing ideas to life on the web. I spend my
+              days weaving code into immersive, intuitive experiences — where
+              every interaction has a purpose and every detail feels
+              considered.
+            </p>
+            <p>
+              From a single interface to a full product ecosystem, I enjoy
+              exploring new ways to turn complex problems into simple,
+              meaningful digital moments.
+            </p>
+            <a className="inline-link" href="#expertise">
+              What I work with <MoveUpRight size={15} />
             </a>
           </div>
         </div>
-      </div>
+        <div className="content-width about-rule">
+          <span>01</span>
+          <span />
+          <span>Thoughtful by design. Practical by nature.</span>
+        </div>
+      </section>
 
-      {/* Right Column: Visual Frame */}
-      <div className="hero-right-image">
-        <img
-          src="https://picsum.photos/1000/1200?random=10"
-          alt="Creative workspace and minimalist desk setup portfolio feature"
-          loading="eager"
-        />
-      </div>
-    </section>
+      <section className="section expertise-section" id="expertise">
+        <div className="content-width">
+          <div className="section-heading reveal">
+            <p className="eyebrow">Tools of the trade</p>
+            <h2 className="section-title">A versatile toolkit.</h2>
+            <p className="section-copy">
+              Across the frontend, backend, and conversational interfaces, I
+              choose the right tools to create resilient products and
+              effortless experiences.
+            </p>
+          </div>
+          <div className="technology-grid">
+            {TechData.map((technology, index) => (
+              <a
+                className="technology-card reveal"
+                href={technology.url}
+                key={technology.name}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ transitionDelay: `${(index % 5) * 55}ms` }}
+              >
+                <span className="technology-index">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="technology-logo">
+                  <img src={technology.logo} alt="" loading="lazy" />
+                </span>
+                <span className="technology-name">{technology.name}</span>
+                <ArrowUpRight
+                  className="technology-arrow"
+                  size={15}
+                  aria-hidden="true"
+                />
+              </a>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section projects-section" id="projects">
+        <div className="content-width">
+          <div className="section-heading reveal">
+            <p className="eyebrow">Selected work</p>
+            <h2 className="section-title">A few things I&apos;ve helped build.</h2>
+            <p className="section-copy">
+              From independent ideas to collaborative client work, here are
+              projects from across my journey. Images are temporary
+              placeholders.
+            </p>
+          </div>
+          <div className="personal-project-group">
+            <div className="project-group-heading reveal">
+              <span className="eyebrow">Independent work</span>
+              <h3>Personal project</h3>
+              <p>Self-directed product building, from idea through implementation.</p>
+            </div>
+            <ProjectCard project={personalProject} featured />
+          </div>
+          <div className="professional-project-group">
+            <div className="project-group-heading reveal">
+              <span className="eyebrow">Selected collaborations</span>
+              <h3>Professional projects</h3>
+              <p>Products and experiences delivered with teams and clients.</p>
+            </div>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <ProjectCard project={project} key={project.name} />
+            ))}
+          </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section experience-section" id="experience">
+        <div className="content-width">
+          <div className="section-heading reveal">
+            <p className="eyebrow">The journey so far</p>
+            <h2 className="section-title">Built through experience.</h2>
+            <p className="section-copy">
+              A collection of teams, challenges, and opportunities that have
+              shaped the way I think about building for the web.
+            </p>
+          </div>
+          <div className="experience-list">
+            {experience.map((position) => (
+              <article className="experience-item reveal" key={position.company}>
+                <div className="experience-date">
+                  <span>{position.dates}</span>
+                  <span className="experience-marker" />
+                </div>
+                <div className="experience-content">
+                  <div className="experience-topline">
+                    <div>
+                      <p className="experience-location">{position.location}</p>
+                      <h3>{position.company}</h3>
+                    </div>
+                    <span className="experience-role">{position.role}</span>
+                  </div>
+                  <p className="experience-summary">{position.summary}</p>
+                  <ul className="experience-highlights">
+                    {position.highlights.map((highlight) => (
+                      <li key={highlight}>{highlight}</li>
+                    ))}
+                  </ul>
+                  {'technologies' in position && (
+                    <p className="experience-technologies">
+                      <span>Technologies</span>
+                      {position.technologies}
+                    </p>
+                  )}
+                  {position.selectedWork.length > 0 && (
+                    <div className="experience-clients">
+                      <span>Selected work</span>
+                      {position.selectedWork.map((work) => (
+                        <span key={work}>{work}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-section" id="contact">
+        <div className="content-width contact-inner reveal">
+          <div>
+            <p className="eyebrow">The next chapter</p>
+            <h2 className="section-title">
+              Have an idea?
+              <br />
+              Let&apos;s make it <em>matter.</em>
+            </h2>
+            <p className="section-copy">
+              I&apos;m always curious about good people, interesting problems,
+              and the possibility of making something meaningful together.
+            </p>
+          </div>
+          <a className="contact-link" href="#home">
+            Back to the beginning <ArrowUpRight size={17} />
+          </a>
+        </div>
+      </section>
+    </div>
   );
 };
 

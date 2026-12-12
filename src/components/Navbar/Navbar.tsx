@@ -1,67 +1,62 @@
-import React, { useState } from 'react';
-import { Home, User, BookOpen, Mail, type LucideIcon } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import './Navbar.css';
 
-interface NavLink {
-  name: string;
-  href: string;
-  isButton?: boolean;
-  icon?: LucideIcon;
-}
-
-const navLinks: NavLink[] = [
-  { name: 'Home', href: '/', icon: Home },
-  { name: 'Projects', href: '/projects', icon: BookOpen },
-  { name: 'About', href: '/about', icon: User },
-  { name: 'Contact', href: '/contact', icon: Mail },
+const links = [
+  { label: 'About', href: '#about' },
+  { label: 'Expertise', href: '#expertise' },
+  { label: 'Experience', href: '#experience' },
 ];
 
-const Navbar: React.FC = () => {
-  const [isOpen, setIsOpen] = useState<boolean>(false);
-
-  const toggleMenu = (): void => {
-    setIsOpen((prev) => !prev);
-  };
+const Navbar = () => {
+  const [isOpen, setIsOpen] = useState(false);
 
   return (
-    <nav className="navbar">
-      <div className="navbar-container">
-        {/* Logo */}
-        <h2 className="navbar-logo">
-          Adeesha <span>KristhoruBaduge</span>
-        </h2>
-
-        {/* Hamburger menu */}
-        <button
-          className={`navbar-toggle ${isOpen ? 'open' : ''}`}
-          onClick={toggleMenu}
-          aria-label="Toggle menu"
+    <header className="site-header">
+      <nav className="navbar" aria-label="Main navigation">
+        <a
+          className="navbar-brand"
+          href="#home"
+          onClick={() => setIsOpen(false)}
+          aria-label="Adeesha, back to home"
         >
-          <span></span>
-          <span></span>
-          <span></span>
+          <span className="brand-monogram">A</span>
+          <span>ADEESHA</span>
+        </a>
+        <button
+          className="navbar-toggle"
+          type="button"
+          aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+          aria-expanded={isOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setIsOpen((open) => !open)}
+        >
+          {isOpen ? <X size={20} /> : <Menu size={20} />}
         </button>
-
-        {/* Nav Links */}
-        <ul className={`navbar-menu ${isOpen ? 'active' : ''}`}>
-          {navLinks.map((link) => {
-            const Icon = link.icon!;
-            return (
-              <li key={link.name}>
-                <a
-                  href={link.href}
-                  className={`${link.isButton ? 'btn-primary' : ''} link-class`}
-                  onClick={() => setIsOpen(false)} // close menu on click
-                >
-                  <Icon size={18} />
-                  <div className="link-name">{link.name}</div>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
-    </nav>
+        <div
+          className={`navbar-menu${isOpen ? ' is-open' : ''}`}
+          id="primary-navigation"
+        >
+          {links.map((link) => (
+            <a
+              className="navbar-link"
+              href={link.href}
+              key={link.href}
+              onClick={() => setIsOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            className="navbar-contact"
+            href="#contact"
+            onClick={() => setIsOpen(false)}
+          >
+            Let&apos;s talk <ArrowUpRight size={15} strokeWidth={1.7} />
+          </a>
+        </div>
+      </nav>
+    </header>
   );
 };
 
