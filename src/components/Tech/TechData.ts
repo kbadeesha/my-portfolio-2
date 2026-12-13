@@ -22,6 +22,8 @@ import figma_logo from '../../../public/Assets/Img/tech_Logo/figma.svg';
 import python_logo from '../../../public/Assets/Img/tech_Logo/python.svg';
 import java_logo from '../../../public/Assets/Img/tech_Logo/java.svg';
 import aws_logo from '../../../public/Assets/Img/tech_Logo/aws.svg';
+import postgresql_logo from '../../../public/Assets/Img/tech_Logo/postgresql.svg';
+import mongodb_logo from '../../../public/Assets/Img/tech_Logo/mongodb.svg';
 import type { ITechData } from '../../shared/Interfaces/interfaces';
 import './Tech.css';
 
@@ -71,6 +73,12 @@ export const TechData: ITechData[] = [
   { name: 'Python', logo: python_logo, url: 'https://www.python.org/' },
   { name: 'Java', logo: java_logo, url: 'https://www.java.com/' },
   { name: 'AWS', logo: aws_logo, url: 'https://aws.amazon.com/' },
+  { name: 'PostgreSQL', logo: postgresql_logo, url: 'https://www.postgresql.org/' },
+  { name: 'MongoDB', logo: mongodb_logo, url: 'https://www.mongodb.com/' },
+  { name: 'Zustand', url: 'https://zustand.docs.pmnd.rs/' },
+  { name: 'Kore.AI XO Platform', logo: kore_logo, url: 'https://kore.ai/' },
+  { name: 'Kore.AI Smart Assist', logo: kore_logo, url: 'https://kore.ai/' },
+  { name: 'Kore.AI Bank Assist', logo: kore_logo, url: 'https://kore.ai/' },
 ];
 
 export const TECHNOLOGIES = {

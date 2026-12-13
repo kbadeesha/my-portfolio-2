@@ -26,38 +26,46 @@ const experience: ExperienceEntry[] = [
     dates: 'Sep 2025 — Feb 2026',
     role: 'Senior Software Engineer (Remote)',
     summary:
-      'Contributed to Altura X, an online medical data platform providing cloud-based medical examinations, electronic health records, and personalized health consulting.',
+      'Contributed to Altura X, a Japanese online medical data platform for cloud-based examinations, electronic health records, and personalized health consulting.',
     technologies:
       'React.js (JavaScript) · Golang · gRPC · Apollo Client · Mock Server · Sass · CSS',
     highlights: [
-      'Developed and integrated end-to-end features across the React.js frontend and Golang backend, maintaining smooth and secure data flow between the interface and backend systems.',
-      'Implemented pixel-perfect Figma designs as responsive, accessible experiences for desktop and mobile.',
+      'Developed and integrated end-to-end features across the React.js frontend and Golang backend, ensuring smooth and secure data flow between user interfaces and backend systems.',
+      'Translated pixel-perfect Figma designs into responsive, accessible experiences for desktop and mobile.',
       'Used gRPC and Apollo Client for client-server communication and API management, with a mock server to streamline integration and testing.',
-      'Collaborated with designers and backend engineers to improve performance and maintain clean, scalable, maintainable architecture.',
+      'Collaborated with designers and backend engineers to enhance performance and maintain scalable, clean architecture.',
     ],
     selectedWork: [
       { projectId: 'altura-x', label: 'Altura X · Online Medical Data Platform' },
     ],
   },
   {
-    company: 'SoftcodeIT Solutions Pvt Ltd',
+    company: 'Softcodeit Solutions (Pvt) Ltd',
     location: 'Colombo, Sri Lanka',
     dates: 'Apr 2022 — Present',
     role: 'Software Engineer',
     summary:
-      'Building thoughtful web products and conversational experiences for teams across the world.',
+      'Worked across product development, UI integration, full-stack features, and conversational AI for products in training, cybersecurity, streaming, real estate, and customer support.',
+    technologies:
+      'Angular · React · JavaScript · TypeScript · NestJS · PostgreSQL · MySQL · Redux · Kore.AI · Sass · CSS',
     highlights: [
-      'Delivered responsive Angular interfaces for ZeroRisk, a merchant management platform, translating Figma designs into polished desktop and mobile experiences.',
-      'Built a dynamic reporting module for SelfTV, connecting backend data to downloadable reports for administrators.',
-      'Created digital and voice support experiences for BroadWalk, including an IVR flow that helped resolve customer queries 25% faster.',
-      'Developed voice and text banking assistants for Citizens Bank International, simplifying card and transaction support.',
-      'Led front-end development for Rocket Lister with React, TypeScript, and Redux; built reusable components that saved more than 20 hours of development each month.',
+      'Contributed to Traintiq, an employee training platform that transforms organizational processes and policies into scalable learning modules; built NestJS REST APIs with PostgreSQL for users, modules, and course data.',
+      'Integrated Figma designs into responsive Angular interfaces for Traintiq and ZeroRisk, and embedded a vanilla JavaScript FAQ and support chatbot in Traintiq.',
+      'Built SelfTV reporting features that bind backend data to downloadable reports for administrators.',
+      'Developed BroadWalk digital and IVR support bots; text and voice interactions improved customer query resolution speed by 25%.',
+      'Built voice and text credit-card support for Citizens Bank International, including balance, card-detail, and stolen-card flows.',
+      'Engineered Rocket Lister’s React front end and admin panel with TypeScript and Redux; reusable components saved over 20 hours of development per month.',
+      'Integrated Rocket Lister with NestJS and MySQL, presented client demos, and collaborated in an Agile Scrum team.',
     ],
     selectedWork: [
+      { projectId: 'traintiq', label: 'Traintiq' },
       { projectId: 'zerorisk', label: 'ZeroRisk' },
       { projectId: 'selftv', label: 'SelfTV' },
       { projectId: 'broadwalk', label: 'BroadWalk' },
-      { projectId: 'citizens-bank', label: 'Citizens Bank' },
+      {
+        projectId: 'citizens-bank',
+        label: 'Citizens Bank International',
+      },
       { projectId: 'rocket-lister', label: 'Rocket Lister' },
     ],
   },
@@ -68,9 +76,10 @@ const experience: ExperienceEntry[] = [
     role: 'Intern Software Engineer',
     summary:
       'Helped bring internal tools to life for Shangri-La Hotels and Resorts.',
+    technologies: 'ReactJS · JavaScript · Redux · CSS',
     highlights: [
-      'Led front-end work on an e-approval and petty cash system using React, CSS, and Redux, designed to support more than 500 concurrent users.',
-      'Worked across teams to resolve technical challenges and deliver the initial scoped application in eight months.',
+      'Spearheaded frontend development of Shangri-La’s e-approval and petty cash systems using ReactJS, CSS, and Redux, supporting over 500 concurrent users.',
+      'Contributed high-quality object-oriented code and collaborated across teams to deliver the initial scoped application in eight months.',
     ],
     selectedWork: [
       { projectId: 'shangri-la-approval', label: 'Shangri-La E-Approval' },
@@ -88,6 +97,8 @@ type PortfolioProject = {
   stack: string;
   image: string;
   imageAlt: string;
+  logo?: string;
+  logoTheme?: 'light' | 'dark';
 };
 
 const personalProject: PortfolioProject = {
@@ -96,104 +107,129 @@ const personalProject: PortfolioProject = {
   name: 'WedCeylon',
   category: 'Personal project · Wedding platform',
   description:
-    'A full-stack platform connecting couples with wedding vendors, featuring responsive discovery and personalized recommendations powered by browsing preferences.',
-  stack: 'React · TypeScript · Vite · Material UI · Sass',
+    'Full Stack Software Engineer · February 2026 — Present. Designed a responsive platform connecting couples with wedding vendors, using a feature-first React and TypeScript architecture. Built an AI-driven vendor recommendation experience inspired by Netflix, personalized by user preferences and browsing behavior.',
+  stack: 'React · TypeScript · Vite · React Router · Material UI · Sass',
   image: '/Assets/Img/project_imgs/Img1.jpg',
   imageAlt: 'WedCeylon project preview placeholder',
 };
 
-const projects = [
+const projects: PortfolioProject[] = [
   {
     id: 'altura-x',
     number: '01',
     name: 'Altura X',
     category: 'Professional · Digital health',
     description:
-      'A cloud-based medical platform for online examinations, electronic health records, and personalized health consulting.',
-    stack: 'React · Golang · gRPC · Apollo Client',
+      'Contributed end-to-end features to a Japanese cloud-based medical platform for online examinations, electronic health records, and personalized health consulting. Integrated React interfaces with a Golang backend and delivered responsive, pixel-perfect Figma designs.',
+    stack: 'React · JavaScript · Golang · gRPC · Apollo Client · Sass · CSS',
     image: '/Assets/Img/project_imgs/Img2.jpg',
     imageAlt: 'Altura X project preview placeholder',
+    logo: '/Assets/Img/project_logos/altura-x.webp',
+  },
+  {
+    id: 'traintiq',
+    number: '02',
+    name: 'Traintiq',
+    category: 'Professional · Employee learning',
+    description:
+      'An employee training platform that transforms organizational processes and policies into scalable learning modules. Built NestJS REST APIs backed by PostgreSQL for users, training modules, and course data, integrated responsive Figma designs, and embedded a custom JavaScript FAQ and support chatbot.',
+    stack: 'Angular · JavaScript · NestJS · PostgreSQL · Sass · CSS',
+    image: '/Assets/Img/project_imgs/Img4.jpg',
+    imageAlt: 'Traintiq project preview placeholder',
+    logo: '/Assets/Img/project_logos/traintiq.png',
   },
   {
     id: 'zerorisk',
-    number: '02',
+    number: '03',
     name: 'ZeroRisk',
     category: 'Professional · Fintech',
     description:
-      'Responsive interfaces for a merchant management platform, translated from detailed Figma designs.',
+      'Integrated pixel-perfect Figma designs into ZeroRisk, a merchant management platform, using Angular and Sass. Built dynamic, maintainable components and responsive layouts for desktop and mobile.',
     stack: 'Angular · JavaScript · Sass',
     image: '/Assets/Img/project_imgs/Img3.jpg',
     imageAlt: 'ZeroRisk project preview placeholder',
+    logo: '/Assets/Img/project_logos/zerorisk.svg',
   },
   {
     id: 'selftv',
-    number: '03',
+    number: '04',
     name: 'SelfTV',
     category: 'Professional · Streaming',
     description:
-      'An admin reporting experience that turns streaming-service backend data into useful, downloadable reports.',
-    stack: 'Angular · JavaScript · CSS',
+      'Developed an Angular report-generating feature for the SelfTV streaming-service admin panel, binding backend data into downloadable reports so administrators can review performance.',
+    stack: 'Angular · JavaScript · Sass · CSS',
     image: '/Assets/Img/project_imgs/Img4.jpg',
     imageAlt: 'SelfTV project preview placeholder',
+    logo: '/Assets/Img/project_logos/selftv-logo.png',
   },
   {
     id: 'broadwalk',
-    number: '04',
+    number: '05',
     name: 'BroadWalk',
     category: 'Professional · Conversational AI',
     description:
-      'Digital and voice support for an apartment listing platform, including multilingual chatbot flows and emergency IVR.',
-    stack: 'Kore.AI · JavaScript · Voice · IVR',
+      'Built a customer support chatbot for BroadWalk Canada’s apartment listings to help users find rentals and answer property questions, plus an IVR for emergencies and maintenance requests. Multilingual flows, including French, helped improve query resolution speed by 25%; bot flows were tested with QA.',
+    stack: 'Kore.AI XO · Smart Assist · JavaScript · IVR',
     image: '/Assets/Img/project_imgs/Img5.jpg',
     imageAlt: 'BroadWalk project preview placeholder',
+    logo: '/Assets/Img/project_logos/bwalk.svg',
+    logoTheme: 'dark',
   },
   {
     id: 'citizens-bank',
-    number: '05',
-    name: 'Citizens Bank',
-    category: 'Professional · Banking',
+    number: '06',
+    name: 'Citizens Bank International',
+    category: 'Professional · Voice and digital banking',
     description:
-      'Voice and digital banking assistants that help customers manage cards, check balances, and review transactions.',
-    stack: 'Kore.AI · Conversational AI · IVR',
+      'Developed voice and text credit-card support for Citizens Bank International, automating balance checks, card-detail and transaction-history requests, and stolen-card or fraud reporting. Collaborated with QA to test both digital and voice flows.',
+    stack: 'Kore.AI XO · Smart Assist · Bank Assist · JavaScript · IVR',
     image: '/Assets/Img/project_imgs/Img6.jpg',
     imageAlt: 'Citizens Bank project preview placeholder',
+    logo: '/Assets/Img/project_logos/citizens.svg',
   },
   {
     id: 'rocket-lister',
-    number: '06',
+    number: '07',
     name: 'Rocket Lister',
     category: 'Professional · Real estate',
     description:
-      'A real estate services platform and admin panel for managing users, services, packages, and listings.',
-    stack: 'React · TypeScript · Redux · NestJS',
+      'Engineered the React front end of a real estate listing platform offering virtual twilight, video walkthroughs, MLS entries, and sign rentals. Built reusable components that saved over 20 hours of development per month and an admin panel for managing users, services, packages, and advertisements; integrated with a NestJS and MySQL backend.',
+    stack: 'React · JavaScript · TypeScript · Redux · Sass · NestJS · MySQL',
     image: '/Assets/Img/project_imgs/Img1.jpg',
     imageAlt: 'Rocket Lister project preview placeholder',
+    logo: '/Assets/Img/project_logos/rocket-lister.png',
   },
   {
     id: 'shangri-la-approval',
-    number: '07',
+    number: '08',
     name: 'Shangri-La E-Approval',
     category: 'Professional · Hospitality',
     description:
-      'An internal approval workflow built to support teams at Shangri-La Hotels and Resorts.',
+      'Led ReactJS frontend development of Shangri-La’s internal e-approval system, designed to support more than 500 concurrent users. Delivered the initial scoped application in eight months through cross-team collaboration.',
     stack: 'React · CSS · Redux',
     image: '/Assets/Img/project_imgs/Img2.jpg',
     imageAlt: 'Shangri-La E-Approval project preview placeholder',
+    logo: '/Assets/Img/project_logos/shangri-la.png',
   },
   {
     id: 'shangri-la-petty-cash',
-    number: '08',
+    number: '09',
     name: 'Shangri-La Petty Cash',
     category: 'Professional · Hospitality',
     description:
-      'A petty cash management system developed alongside an e-approval experience for hotel operations.',
+      'Developed the frontend of Shangri-La’s petty cash management system alongside its e-approval application, using ReactJS, CSS, and Redux.',
     stack: 'React · CSS · Redux',
     image: '/Assets/Img/project_imgs/Img3.jpg',
     imageAlt: 'Shangri-La Petty Cash project preview placeholder',
+    logo: '/Assets/Img/project_logos/shangri-la.png',
   },
 ];
 
 const allProjects = [personalProject, ...projects];
+const certifications = [
+  'Kore.ai Experience Optimization Basic Training',
+  'Kore.ai Experience Optimization Advanced Training',
+];
 
 const ProjectCard = ({
   project,
@@ -212,15 +248,31 @@ const ProjectCard = ({
     onClick={(event) => onOpen(project, event.currentTarget)}
   >
     <div className="project-image-wrap">
-      <img
-        className="project-image"
-        src={project.image}
-        alt={project.imageAlt}
-        loading="lazy"
-        data-parallax-speed="0.2"
-      />
+      {project.logo ? (
+        <div
+          className={`project-logo-stage${
+            project.logoTheme === 'dark' ? ' project-logo-stage-dark' : ''
+          }`}
+        >
+          <img
+            className="project-logo"
+            src={project.logo}
+            alt={`${project.name} official logo`}
+            loading="lazy"
+          />
+        </div>
+      ) : (
+        <img
+          className="project-image"
+          src={project.image}
+          alt={project.imageAlt}
+          loading="lazy"
+        />
+      )}
       <span className="project-number">{project.number}</span>
-      <span className="project-image-label">Preview image</span>
+      <span className="project-image-label">
+        {project.logo ? 'Official brand logo' : 'Preview image'}
+      </span>
     </div>
     <div className="project-details">
       <p className="project-category">{project.category}</p>
@@ -273,8 +325,24 @@ const ProjectModal = ({
       }}
     >
       <div className="project-modal-image">
-        <img src={project.image} alt={project.imageAlt} />
-        <span className="project-image-label">Preview image</span>
+        {project.logo ? (
+          <div
+            className={`project-logo-stage${
+              project.logoTheme === 'dark' ? ' project-logo-stage-dark' : ''
+            }`}
+          >
+            <img
+              className="project-logo"
+              src={project.logo}
+              alt={`${project.name} official logo`}
+            />
+          </div>
+        ) : (
+          <img src={project.image} alt={project.imageAlt} />
+        )}
+        <span className="project-image-label">
+          {project.logo ? 'Official brand logo' : 'Preview image'}
+        </span>
         <button
           className="project-modal-close"
           type="button"
@@ -402,12 +470,15 @@ const Hero = () => {
         const viewportCenter = window.innerHeight / 2;
         parallaxItems.forEach((item) => {
           const speed = Number(item.dataset.parallaxSpeed);
-          const bounds = item.getBoundingClientRect();
+          const bounds = (
+            item.closest('.project-image-wrap, .project-modal-image') ?? item
+          ).getBoundingClientRect();
           const distanceFromCenter =
             bounds.top + bounds.height / 2 - viewportCenter;
+          const limit = Number(item.dataset.parallaxLimit ?? 20);
           const offset = Math.max(
-            -56,
-            Math.min(56, distanceFromCenter * -speed),
+            -limit,
+            Math.min(limit, distanceFromCenter * -speed),
           );
           item.style.setProperty('--parallax-y', `${offset}px`);
         });
@@ -415,12 +486,14 @@ const Hero = () => {
     };
 
     window.addEventListener('scroll', updateParallax, { passive: true });
+    window.addEventListener('resize', updateParallax);
     updateParallax();
 
     return () => {
       observer.disconnect();
       cancelAnimationFrame(frame);
       window.removeEventListener('scroll', updateParallax);
+    window.removeEventListener('resize', updateParallax);
     };
   }, []);
 
@@ -440,7 +513,7 @@ const Hero = () => {
             </h1>
             <p className="hero-intro">
               Hi, I&apos;m Adeesha. I turn ideas into thoughtful digital
-              experiences — from elegant web interfaces to helpful
+              experiences, from elegant web interfaces to helpful
               conversational AI.
             </p>
             <div className="hero-actions">
@@ -495,7 +568,7 @@ const Hero = () => {
           </div>
           <div className="about-copy reveal reveal-right">
             <p>
-              I&apos;m a frontend developer, software engineer, and chatbot
+              I&apos;m a full-stack developer, software engineer, and chatbot
               developer who loves bringing ideas to life on the web. I spend my
               days weaving code into immersive, intuitive experiences — where
               every interaction has a purpose and every detail feels
@@ -671,6 +744,51 @@ const Hero = () => {
                       ))}
                     </div>
                   )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section credentials-section" id="education">
+        <div className="content-width">
+          <div className="section-heading reveal">
+            <p className="eyebrow">Academic background</p>
+            <h2 className="section-title">Education</h2>
+          </div>
+          <article className="credential-card reveal">
+            <span className="credential-mark" aria-hidden="true">
+              B.Sc.
+            </span>
+            <div className="credential-content">
+              <p className="credential-label">Applied Sciences · ICT</p>
+              <h3>B.Sc. Applied Sciences ICT</h3>
+              <p>University of Sri Jayewardenepura</p>
+              <span>Nugegoda, Sri Lanka</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section
+        className="section certifications-section"
+        id="certifications"
+      >
+        <div className="content-width">
+          <div className="section-heading reveal">
+            <p className="eyebrow">Continuing to learn</p>
+            <h2 className="section-title">Professional certifications.</h2>
+          </div>
+          <div className="certification-grid">
+            {certifications.map((certification, index) => (
+              <article className="credential-card reveal" key={certification}>
+                <span className="credential-number">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <div className="credential-content">
+                  <p className="credential-label">Kore.ai · Experience Optimization</p>
+                  <h3>{certification}</h3>
                 </div>
               </article>
             ))}
