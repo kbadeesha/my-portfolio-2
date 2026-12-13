@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowDown, ArrowUpRight, MoveUpRight } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Mail, MoveUpRight, Phone } from 'lucide-react';
 import { TechData } from '../../components/Tech/TechData';
 import './Hero.css';
 
@@ -810,13 +810,41 @@ const Hero = () => {
               Let&apos;s make it <em>matter.</em>
             </h2>
             <p className="section-copy">
-              I&apos;m always curious about good people, interesting problems,
-              and the possibility of making something meaningful together.
+              For opportunities, collaborations, or a good conversation about
+              building useful products, feel free to reach out.
             </p>
           </div>
-          <a className="contact-link" href="#home">
-            Back to the beginning <ArrowUpRight size={17} />
-          </a>
+          <div className="contact-actions" role="group" aria-label="Contact options">
+            <a
+              className="contact-link"
+              href="mailto:adeesha.kristhorubaduge@gmail.com"
+            >
+              <Mail className="contact-method-icon" size={18} aria-hidden="true" />
+              <span className="contact-link-copy">
+                <span className="contact-link-label">Email</span>
+                <span className="contact-link-value">
+                  adeesha.kristhorubaduge@gmail.com
+                </span>
+              </span>
+              <ArrowUpRight
+                className="contact-link-arrow"
+                size={17}
+                aria-hidden="true"
+              />
+            </a>
+            <a className="contact-link" href="tel:+16477209305">
+              <Phone className="contact-method-icon" size={18} aria-hidden="true" />
+              <span className="contact-link-copy">
+                <span className="contact-link-label">Phone</span>
+                <span className="contact-link-value">+1 (647) 720-9305</span>
+              </span>
+              <ArrowUpRight
+                className="contact-link-arrow"
+                size={17}
+                aria-hidden="true"
+              />
+            </a>
+          </div>
         </div>
       </section>
       {selectedProject && (

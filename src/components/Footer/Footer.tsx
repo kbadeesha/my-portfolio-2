@@ -13,7 +13,7 @@ const Footer = () => (
         Back to top <ArrowUpRight size={14} />
       </a>
       <span className="footer-copyright">
-        © {new Date().getFullYear()} Adeesha
+        © 2024 Adeesha
       </span>
     </div>
   </footer>
