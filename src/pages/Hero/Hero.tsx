@@ -259,6 +259,8 @@ const ProjectCard = ({
             src={project.logo}
             alt={`${project.name} official logo`}
             loading="lazy"
+            data-parallax-speed="0.04"
+            data-parallax-limit="6"
           />
         </div>
       ) : (
@@ -267,6 +269,8 @@ const ProjectCard = ({
           src={project.image}
           alt={project.imageAlt}
           loading="lazy"
+          data-parallax-speed="0.08"
+          data-parallax-limit="12"
         />
       )}
       <span className="project-number">{project.number}</span>
